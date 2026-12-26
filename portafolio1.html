@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio | Rebe Siro</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#080a1f;--deep:#150f3d;--plum:#241a5e;--lilac:#8583ff;--mist:#c9c7ff;--sun:#ffd23f;--text:#eceaff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;color-scheme:dark}
+body{background:var(--night);color:var(--text);font:400 17px/1.6 Outfit,system-ui,sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1100px;margin:auto;padding:0 22px}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--sun);width:0;z-index:30}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:22px}
+.top a{text-decoration:none}.logo{font:italic 600 1.6rem 'Cormorant Garamond',serif}
+.cover{min-height:92vh;display:flex;flex-direction:column;background:radial-gradient(circle at 80% 20%,var(--plum),transparent 60%)}
+.hero{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:48px;padding:40px 22px}
+h1{font-size:clamp(3.4rem,13vw,9rem);line-height:.9;letter-spacing:-.04em}
+h1 small{display:block;font:italic 600 .34em 'Cormorant Garamond',serif;color:var(--mist);letter-spacing:0;margin-top:14px}
+.pill{width:min(260px,70vw);aspect-ratio:3/5;border-radius:999px;overflow:hidden;border:2px solid var(--lilac);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px)}}
+nav.filters{position:sticky;top:0;z-index:20;background:rgba(8,10,31,.92);display:flex;gap:10px;overflow-x:auto;padding:14px 22px;justify-content:safe center}
+.filters button{font:inherit;white-space:nowrap;cursor:pointer;background:none;color:var(--mist);border:1.5px solid var(--lilac);border-radius:99px;padding:7px 18px}
+.filters button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--night);font-weight:600}
+.project{padding:72px 0;border-bottom:1px solid rgba(133,131,255,.25)}
+.project h2{font-size:clamp(2rem,6vw,3.6rem);line-height:1.05}
+.meta{color:var(--sun)}.desc{max-width:620px;color:var(--mist);margin:8px 0 28px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 18px}
+.shot{flex:0 0 min(290px,75vw);aspect-ratio:4/5;scroll-snap-align:start;border:0;border-radius:18px;overflow:hidden;background:var(--deep);cursor:zoom-in;transition:transform .3s}
+.shot:hover{transform:translateY(-8px) rotate(-1deg)}
+img{width:100%;height:100%;object-fit:cover;display:block}
+.missing{display:grid;place-items:center;height:100%;padding:16px;color:var(--mist);font:400 .9rem/1.4 monospace;word-break:break-all;border:1.5px dashed var(--lilac);border-radius:inherit}
+.more{color:var(--sun);font-weight:600}
+dialog{margin:auto;border:0;background:transparent;width:min(94vw,900px);text-align:center;color:var(--text)}
+dialog::backdrop{background:rgba(8,10,31,.95)}
+dialog img{height:auto;max-height:80vh;object-fit:contain}
+dialog button{font:600 1.1rem Outfit,sans-serif;background:var(--sun);color:var(--night);border:0;border-radius:99px;padding:8px 20px;margin:14px 6px;cursor:pointer}
+.end{text-align:center;padding:100px 22px;background:linear-gradient(var(--night),var(--plum))}
+.end h2{font-size:clamp(2.6rem,9vw,6rem);line-height:1;margin-bottom:22px}
+.btn{display:inline-block;background:var(--sun);color:var(--night);font-weight:600;text-decoration:none;padding:12px 26px;border-radius:99px;margin:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="cover">
+  <div class="wrap top" style="width:100%"><a class="logo" href="index.html">Rebe Siro</a><a href="index.html">Volver al inicio</a></div>
+  <header class="hero">
+    <h1>Portafolio<small>Rebeca Silva, diseñadora gráfica y desarrolladora</small></h1>
+    <div class="pill" id="portada"></div>
+  </header>
+</div>
+<nav class="filters" aria-label="Categorías"></nav>
+<main class="wrap"></main>
+<section class="end"><h2>Trabajemos juntas</h2>
+  <a class="btn" href="mailto:rebefsilva1808@gmail.com">rebefsilva1808@gmail.com</a>
+  <a class="btn" href="https://www.instagram.com/rebecasiro18/" target="_blank" rel="noopener">Instagram</a>
+</section>
+<dialog><img alt=""><button data-d="-1">Anterior</button><button data-d="0">Cerrar</button><button data-d="1">Siguiente</button></dialog>
+<script>
+// Para agregar un trabajo nuevo, copia una línea:
+// [categoría, nombre-de-archivo, cantidad de fotos, título, tipo y año, descripción, enlace opcional]
+const P=[
+["Redes","ong",6,"ONG Barquisimeto","Community manager","Clínica de oídos, nariz y garganta. Contenido educativo, promocional y familiar."],
+["Redes","creativa",6,"Crea.tiva","Community manager","Centro de contenido creativo para influencers y emprendedores."],
+["Redes","yaselin",6,"Dra. Yaselin Soler","Community manager","Contenido para atraer pacientes desde redes sociales."],
+["Redes","correcciones",6,"Correcciones Auditivas","Propuesta de feed","Refrescamiento de identidad para pacientes y sus familias."],
+["Redes","snaf",6,"Snaf, El Tocuyo","Propuesta de feed","Minimarket digital pensado para quienes compran desde fuera del país."],
+["Redes","franar",6,"Franar C.A.","Proyecto académico, 2024","Publicaciones, reels y carruseles creados durante las pasantías."],
+["Redes","sigetotal",6,"Sigetotal","Proyecto laboral, 2026","Publicaciones, reels, carruseles y anuncios para Instagram y WhatsApp."],
+["Redes","instagram",2,"Perfiles de Instagram","Proyecto académico, 2023","Rediseño de perfil, destacadas y posts para Sigetotal y una iglesia."],
+["Apps y web","app-sigetotal",3,"App móvil Sigetotal","Proyecto laboral, 2026","Un sistema de gestión llevado al teléfono."],
+["Apps y web","banco",2,"Banco Universitario","Proyecto académico, 2025","Prototipo de página web y app para universitarios."],
+["Diseño","arte-sano",3,"Arte-Sano","Diseño editorial, 2023","Revista sobre arte y arquitectura."],
+["Diseño","fruit-fizz",6,"Fruit-Fizz","Campaña y etiqueta, 2024","Campaña y etiqueta para una bebida ficticia."],
+["Diseño","samba",2,"Samba","Diseño publicitario, 2023","Chocolate con estética pop art."],
+["Diseño","stickers",8,"Stickers Sigetotal","Proyecto laboral, 2024","Stickers de WhatsApp para atención al cliente."],
+["Diseño","shadowhunters",3,"Shadowhunters","Diseño de empaque, 2024","Empaques y discos de DVD para la serie."],
+["Diseño","pixelia",2,"Pixelia","Logotipo, 2023","Marca personal de diseño."],
+["Diseño","ikea",3,"IKEA","Rediseño de logotipo, 2023","Ejercicio académico para la línea de comida."],
+["Diseño","ucla",3,"Señalética UCLA","Proyecto académico, 2024","Señales e indicadores para la universidad."],
+["Arte","vino",2,"Vino","Stop motion, 2024","Publicidad de vino hecha foto a foto.","https://youtube.com/shorts/c1_XaX5E4l0"],
+["Arte","fotografia",4,"Fotografía","Edición y fotografía, 2024","Sesión fotográfica editada en Photoshop."],
+["Arte","microfotografia",4,"Microfotografía","Edición y fotografía, 2024","Burbujas y gotas de agua."],
+["Arte","nemo",4,"Nemo","Ilustración, 2022","Ejercicio académico de storyboard en Illustrator."],
+["Arte","maquetacion",4,"Maquetación","Ilustración, 2022","Dibujos isométricos en Illustrator."]
+];
+const main=document.querySelector("main"),nav=document.querySelector("nav"),dlg=document.querySelector("dialog");
+let set=[],i=0;
+// Busca .jpg, luego .png; si no está, muestra el nombre que falta
+function photo(name,alt){
+  const img=new Image();img.alt=alt;img.loading="lazy";
+  img.onerror=()=>{
+    if(img.src.endsWith(".jpg")) img.src=`img/portafolio/${name}.png`;
+    else{const d=document.createElement("div");d.className="missing";d.textContent=`img/portafolio/${name}.jpg`;img.replaceWith(d)}
+  };
+  img.src=`img/portafolio/${name}.jpg`;return img;
+}
+document.getElementById("portada").append(photo("portada","Rebeca Silva"));
+P.forEach(([cat,slug,n,title,meta,desc,link])=>{
+  const s=document.createElement("article");s.className="project";s.dataset.cat=cat;
+  s.innerHTML=`<h2>${title}</h2><p class="meta">${meta}</p><p class="desc">${desc}</p><div class="strip"></div>`+(link?`<a class="more" href="${link}" target="_blank" rel="noopener">Ver video</a>`:"");
+  for(let k=1;k<=n;k++){
+    const b=document.createElement("button");b.className="shot";b.setAttribute("aria-label",`${title}, imagen ${k}`);
+    b.append(photo(`${slug}-${k}`,`${title} ${k}`));
+    b.onclick=()=>{set=[...s.querySelectorAll(".shot img")];i=set.indexOf(b.querySelector("img"));if(i>=0){show();dlg.showModal()}};
+    s.querySelector(".strip").append(b);
+  }
+  main.append(s);
+});
+function show(){const g=dlg.querySelector("img");g.src=set[i].src;g.alt=set[i].alt}
+function move(d){i=(i+d+set.length)%set.length;show()}
+dlg.onclick=e=>{const d=e.target.dataset.d;if(d==="0"||e.target===dlg)dlg.close();else if(d)move(+d)};
+dlg.onkeydown=e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)};
+["Todo",...new Set(P.map(p=>p[0]))].forEach((c,k)=>{
+  const b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",k===0);
+  b.onclick=()=>{
+    nav.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    document.querySelectorAll(".project").forEach(s=>s.hidden=c!=="Todo"&&s.dataset.cat!==c);
+    main.scrollIntoView();
+  };
+  nav.append(b);
+});
+addEventListener("scroll",()=>{document.getElementById("bar").style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+"%"},{passive:true});
+</script>
+</body>
+</html>
